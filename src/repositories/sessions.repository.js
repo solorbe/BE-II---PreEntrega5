@@ -11,4 +11,8 @@ export class UsersRepository{
     static findById = async (id) => {
         return await UsersDAO.findById(id);
     };
+
+    static find = async () => {
+        return await UsersDAO.find();
+    }
 }

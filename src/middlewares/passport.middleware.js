@@ -21,7 +21,7 @@ export const passportAuth = (strategy) => (req, res, next) => {
 
       const statusCode = info?.statusCode ?? 400;
       const message =
-        info?.message === "Missing credentials"
+        info?.message === "Credenciales no validas"
           ? "Faltan campos obligatorios o son invalidos"
           : (info?.message ?? "No se pudo registrar el usuario");
 

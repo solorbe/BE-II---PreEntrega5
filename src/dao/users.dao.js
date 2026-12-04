@@ -14,4 +14,8 @@ export class UsersDAO {
   static create = async (userData) => {
     return await UserModel.create(userData);
   };
+
+  static find = async () => {
+      return await UserModel.find();
+  }
 }

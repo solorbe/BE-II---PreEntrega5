@@ -1,7 +1,7 @@
 import { verifyToken } from '../utils/jwt.js';
 
 const unauthorizedResponse = (res) =>
-  res.status(401).json({ status: 'error', message: 'Unauthorized' });
+  res.status(401).json({ status: 'error', message: 'No autorizado' });
 
 export const authMiddleware = (req, res, next) => {
   const token = req.cookies?.currentUser;

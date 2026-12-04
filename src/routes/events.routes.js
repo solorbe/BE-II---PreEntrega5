@@ -1,11 +1,35 @@
 
 import { Router } from 'express';
-import { getAllEvent, createEvent } from '../controllers/events.controller.js';
+import { getAllEvent, createEvent, updateEvent} from '../controllers/events.controller.js'; //
+import { passportAuth } from '../middlewares/passport.middleware.js';
+import { authorizeRoles, authorizeEventOwnerOrAdmin} from '../middlewares/authorize.middlewares.js';
 
 const router = Router();
 
-router.get('/', getAllEvent);
-router.post('/', createEvent);
+
+router.post('/', passportAuth (  //agregar eventos: pueden hacerlo admin y organizer
+  'current', {
+    session: false
+  }), 
+  authorizeRoles('admin', 'organizer'),
+  createEvent
+  );
+
+router.get('/', passportAuth (  //consultar eventos: pueden hacerlo los 3 roles
+  'current', {
+    session: false
+  }), 
+  authorizeRoles('admin', 'user', 'organizer'),
+  getAllEvent
+)
+
+router.put( '/:eventId', passportAuth(  //actualizar eventos: pueden hacerlo admin y organizer, pero el organizer solo puede actualizar sus propios eventos
+  'current', {
+    session: false
+  }),
+  authorizeRoles('admin', 'organizer'),
+  authorizeEventOwnerOrAdmin, updateEvent
+);
 
 
 export default router;

@@ -1,4 +1,4 @@
-# PreEntrega 4 - Backend II
+# PreEntrega 5 - Backend II
 
 ## Descripción del proyecto
 
@@ -369,3 +369,13 @@ BE II - PreEntrega3/
 ├── package.json
 └── README.md
 ```
+
+-----------------
+
+| Acción | user | organizer | admin |
+| ------- | ----- | ---------- | ------- |
+| Consultar eventos publicados | ✅ | ✅ | ✅ |
+| Crear eventos | ❌ | ✅ | ✅ |
+| Modificar eventos propios | ❌ | ✅ | ✅ |
+| Modificar cualquier evento | ❌ | ❌ | ✅ |
+| Ver todos los usuarios | ❌ | ❌ | ✅ |

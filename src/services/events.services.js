@@ -11,8 +11,19 @@ export class EventService {
   }
 
   async createEvent(data) {
-  return this.eventRepository.create(data);
+    return this.eventRepository.create(data);
   }
+
+  async getEventById(eventId){
+    console.log('getEventById service called with eventId:', eventId);
+    const event = await this.eventRepository.getEventById(eventId);
+    return event;
+  }
+  
+  async updateEvent(eventId, data) {
+    return this.eventRepository.update(eventId, data);
+  }
+
 }
 
 export const serviceEvent = new EventService();

@@ -24,4 +24,8 @@ export class SessionsService {
 
     return generateToken(user);
   };
+
+  static getAllUsers = async () => {
+    return await UsersRepository.find();
+  } 
 }
