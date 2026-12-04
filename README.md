@@ -57,7 +57,7 @@ Cliente -> Routers -> Controllers -> Services -> Repositories -> DAO -> Model
 <!-- DTOs: definen qué información se expone. -->
 - Middlewares: procesan validaciones intermedias.
 
-## Endpoint definidos en Preentrega I, II y III para usar en Postmam
+## Endpoint definidos en Preentregas para usar en Postmam
 
 Con el servidor corriendo (por defecto en `http://localhost:3000`, salvo que haya cambiado `PORT` en `.env`):
 
@@ -74,7 +74,7 @@ Con el servidor corriendo (por defecto en `http://localhost:3000`, salvo que hay
     {"status": "ok", "message": "Servidor activo"} 
     ```
 
-### 2. Obtener Eventos
+### 2. Consultar eventos publicados
 
 - **Método:** `GET`
 - **Ruta:** `api/events`
@@ -280,7 +280,7 @@ Con el servidor corriendo (por defecto en `http://localhost:3000`, salvo que hay
     }
     ```
 
-### Logout usuario autenticado  
+### 7. Logout usuario autenticado  
 
 - **Método:** `POST`
 - **Ruta:** `/api/sessions/logout`
@@ -296,6 +296,46 @@ Con el servidor corriendo (por defecto en `http://localhost:3000`, salvo que hay
     "message": "Sesión cerrada correctamente"
     }
     ```
+
+
+### 8.  Modificar eventos propios (organizer) o cualquier evento (admin)  
+
+- **Método:** `PUT`
+- **Ruta:** `/api/events/:eventId`
+- **Ejemplo de Body:**
+    {
+    "title": "update del titulo",
+    "description": "Descripcion para 30122026"
+    }
+
+- **Respuestas:**
+  - `200 OK`
+  - `403 Forbidden`
+
+## Para la entrega 5 se define esta matriz de permisos de acceso a los endpoints según el rol del usuario:
+
+-----------------
+
+| Acción | user | organizer | admin |
+| ------- | :---: | :--------: | :------ |
+| Consultar eventos publicados | ✅ | ✅ | ✅ |
+| Crear eventos | ❌ | ✅ | ✅ |
+| Modificar eventos propios | ❌ | ✅ | ✅ |
+| Modificar cualquier evento | ❌ | ❌ | ✅ |
+| Ver todos los usuarios | ❌ | ❌ | ✅ |
+
+Consultar eventos publicados: cualquier usuario puede consultar los eventos publicados, sin necesidad de autenticación.
+Se utiliza el endpoint `GET /api/events` de acuerdo a lo comentado en el punto 2 de "Endpoint definidos en Preentregas para usar en Postmam".
+
+Crear eventos: solo los usuarios con rol "organizer" o "admin" pueden crear eventos.
+Se utiliza el endpoint `POST /api/events` de acuerdo a lo comentado en el punto 3 de "Endpoint definidos en Preentregas para usar en Postmam".
+Si no se cumple la condición, se devuelve un error **403 Forbidden**.
+
+Modificar eventos propios: los usuarios con rol "organizer" pueden modificar los eventos que ellos mismos han creado.
+Se utiliza el endpoint `PUT /api/events/:eventId` para modificar un evento específico.
+
+Modificar cualquier evento: solo los usuarios con rol "admin" pueden modificar cualquier evento, independientemente de quién lo haya creado.
+Ver todos los usuarios: solo los usuarios con rol "admin" pueden ver la lista completa de usuarios registrados en la plataforma.
 
 ## Ejemplos de casos de prueba en
 
@@ -338,7 +378,8 @@ BE II - PreEntrega3/
 │   │   └── users.dao.js
 │   ├── middlewares/
 │   │   ├──auth.middlewares.js
-│   │   └── passport.middleware.js
+│       ├──authorize.middlewares.js
+│   │   └──passport.middleware.js
 │   ├── models/
 │   │   ├── events.model.js
 │   │   ├── sessions.model.js
