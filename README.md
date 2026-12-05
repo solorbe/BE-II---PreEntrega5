@@ -350,6 +350,7 @@ Modificar cualquier evento: solo los usuarios con rol "admin" pueden modificar c
 Se utiliza el endpoint `PUT /api/events/:eventId` de acuerdo a lo comentado en el punto 8 de "Endpoint definidos en Preentregas para usar en Postmam"
 
 Ver todos los usuarios: solo los usuarios con rol "admin" pueden ver la lista completa de usuarios registrados en la plataforma.
+
 Se utiliza el endpoint `GET /api/sessions` de acuerdo a lo comentado en el punto 9 de "Endpoint definidos en Preentregas para usar en Postmam"
 
 ## Ejemplos de casos de prueba en
