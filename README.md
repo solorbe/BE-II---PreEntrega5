@@ -297,7 +297,6 @@ Con el servidor corriendo (por defecto en `http://localhost:3000`, salvo que hay
     }
     ```
 
-
 ### 8.  Modificar eventos propios (organizer) o cualquier evento (admin)  
 
 - **Método:** `PUT`
@@ -311,13 +310,21 @@ Con el servidor corriendo (por defecto en `http://localhost:3000`, salvo que hay
 - **Respuestas:**
   - `200 OK`
   - `403 Forbidden`
+  
+### 9.  Consultar todos los usuarios (admin)  
 
-## Para la entrega 5 se define esta matriz de permisos de acceso a los endpoints según el rol del usuario:
+- **Método:** `GET`
+- **Ruta:** ` /api/sessions`
+- **Body:**
+    vacío
+- **Respuestas:**
+  - `200 OK`
+  - `403 Forbidden`
 
------------------
+## Matriz de permisos de acceso según el rol del usuario
 
 | Acción | user | organizer | admin |
-| ------- | :---: | :--------: | :------ |
+| ------- | :---: | :--------: | :-----: |
 | Consultar eventos publicados | ✅ | ✅ | ✅ |
 | Crear eventos | ❌ | ✅ | ✅ |
 | Modificar eventos propios | ❌ | ✅ | ✅ |
@@ -325,21 +332,29 @@ Con el servidor corriendo (por defecto en `http://localhost:3000`, salvo que hay
 | Ver todos los usuarios | ❌ | ❌ | ✅ |
 
 Consultar eventos publicados: cualquier usuario puede consultar los eventos publicados, sin necesidad de autenticación.
+
 Se utiliza el endpoint `GET /api/events` de acuerdo a lo comentado en el punto 2 de "Endpoint definidos en Preentregas para usar en Postmam".
 
 Crear eventos: solo los usuarios con rol "organizer" o "admin" pueden crear eventos.
+
 Se utiliza el endpoint `POST /api/events` de acuerdo a lo comentado en el punto 3 de "Endpoint definidos en Preentregas para usar en Postmam".
-Si no se cumple la condición, se devuelve un error **403 Forbidden**.
+
+Si un usuario con el rol "user", se devuelve un error **403 Forbidden**.
 
 Modificar eventos propios: los usuarios con rol "organizer" pueden modificar los eventos que ellos mismos han creado.
-Se utiliza el endpoint `PUT /api/events/:eventId` para modificar un evento específico.
+
+Se utiliza el endpoint `PUT /api/events/:eventId` de acuerdo a lo comentado en el punto 8 de "Endpoint definidos en Preentregas para usar en Postmam"
 
 Modificar cualquier evento: solo los usuarios con rol "admin" pueden modificar cualquier evento, independientemente de quién lo haya creado.
+
+Se utiliza el endpoint `PUT /api/events/:eventId` de acuerdo a lo comentado en el punto 8 de "Endpoint definidos en Preentregas para usar en Postmam"
+
 Ver todos los usuarios: solo los usuarios con rol "admin" pueden ver la lista completa de usuarios registrados en la plataforma.
+Se utiliza el endpoint `GET /api/sessions` de acuerdo a lo comentado en el punto 9 de "Endpoint definidos en Preentregas para usar en Postmam"
 
 ## Ejemplos de casos de prueba en
 
-  Casos a probar antes de entregar III.pdf
+  Casos a probar antes de entregar.pdf
 
 ## Instrucciones para ejecutar los tests
 
